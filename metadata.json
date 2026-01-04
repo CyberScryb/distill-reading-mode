@@ -1,0 +1,6 @@
+
+{
+  "name": "Distill - Zero Cost Reading Mode",
+  "description": "High-performance, local-only content extractor. Bypasses ads with zero API costs using browser-native intelligence.",
+  "requestFramePermissions": []
+}

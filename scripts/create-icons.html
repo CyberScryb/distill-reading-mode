@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Icon Generator</title>
+</head>
+<body>
+    <h1>Icon Generator for Distill Extension</h1>
+    <p>Open browser console and copy the generated icons</p>
+    <canvas id="canvas"></canvas>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+
+        const sizes = [16, 48, 128];
+
+        sizes.forEach(size => {
+            canvas.width = size;
+            canvas.height = size;
+
+            // Background
+            ctx.fillStyle = '#6366F1';
+            const radius = size * 0.1875; // 24/128
+            ctx.beginPath();
+            ctx.roundRect(0, 0, size, size, radius);
+            ctx.fill();
+
+            // Lines (simplified icon)
+            ctx.strokeStyle = 'white';
+            ctx.lineWidth = size * 0.0625; // 8/128
+            ctx.lineCap = 'round';
+
+            const startX = size * 0.25;
+            const endX1 = size * 0.75;
+            const endX2 = size * 0.625;
+            const endX3 = size * 0.546875;
+
+            const y1 = size * 0.3125;
+            const y2 = size * 0.4375;
+            const y3 = size * 0.5625;
+            const y4 = size * 0.6875;
+
+            // Four horizontal lines
+            ctx.beginPath();
+            ctx.moveTo(startX, y1);
+            ctx.lineTo(endX1, y1);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(startX, y2);
+            ctx.lineTo(endX2, y2);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(startX, y3);
+            ctx.lineTo(endX1, y3);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(startX, y4);
+            ctx.lineTo(endX3, y4);
+            ctx.stroke();
+
+            // Save as PNG
+            canvas.toBlob(blob => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    console.log(`icon${size}.png generated - download it manually`);
+                    const a = document.createElement('a');
+                    a.href = reader.result;
+                    a.download = `icon${size}.png`;
+                    a.click();
+                };
+                reader.readAsDataURL(blob);
+            });
+        });
+    </script>
+</body>
+</html>
